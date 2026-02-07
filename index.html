@@ -1,0 +1,327 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Susha 💖</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(to right,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* PASSWORD */
+
+#lock{
+position:fixed;
+width:100%;
+height:100%;
+background:#111;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+#lock input{
+padding:12px;
+font-size:18px;
+border-radius:10px;
+border:none;
+margin-top:15px;
+}
+
+#lock button{
+margin-top:15px;
+padding:10px 25px;
+font-size:18px;
+border:none;
+border-radius:20px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+/* MAIN */
+
+#main{
+display:none;
+padding-top:80px;
+}
+
+h1{
+font-size:38px;
+margin-bottom:30px;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+margin:15px;
+transition:0.3s;
+}
+
+#yesBtn{
+background:#ff4d6d;
+color:white;
+}
+
+#noBtn{
+background:#333;
+color:white;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* RESULT */
+
+#result{
+display:none;
+max-width:700px;
+margin:auto;
+}
+
+/* HEARTS */
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:22px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+
+<div id="lock">
+
+<h1>🔒 Private For Susha 💖</h1>
+<p>Enter secret password 😳</p>
+
+<input type="password" id="pass">
+
+<button onclick="unlock()">Unlock 💝</button>
+
+<p id="wrong" style="color:red;"></p>
+
+</div>
+
+<!-- MAIN -->
+
+<div id="main">
+
+<h1 id="question">
+
+⚠️ Warning 😳💖 <br>
+This idiot loves you too much 😭❤️ <br>
+Will you be my Valentine, Susha?
+
+</h1>
+
+<button id="yesBtn">Yes ❤️</button>
+<button id="noBtn">No 💔</button>
+
+<div id="result">
+
+<h2>You chose Tejas forever 🥹💖</h2>
+
+<img src="https://media.tenor.com/1Q8V4Zz1V6gAAAAC/bubu-dudu-love.gif" width="220"><br><br>
+
+<p style="font-size:19px;line-height:1.6;">
+
+My dearest Susha 💖,<br><br>
+
+I know I’m not perfect.<br>
+Sometimes I don’t understand you properly.<br>
+Sometimes I act silly.<br>
+Sometimes I make mistakes.<br><br>
+
+But one thing has never changed —<br>
+I love you. More than anything. Always.<br><br>
+
+From the moment you came into my life,<br>
+my world became brighter,<br>
+my days became happier,<br>
+and my heart found its home.<br><br>
+
+You are my smile on bad days,<br>
+my comfort in tough times,<br>
+my peace in chaos,<br>
+and my favorite person in every universe.<br><br>
+
+Even when we fight,<br>
+even when you’re angry,<br>
+even when you’re silent —<br>
+I still choose you.<br>
+Every single time.<br><br>
+
+I’m sorry if I ever made you feel unimportant.<br>
+I’m sorry if I hurt you without realizing.<br>
+I’m sorry for every tear and every doubt.<br><br>
+
+Please know this —<br>
+my love for you is real, pure, and forever.<br><br>
+
+No matter where life takes us,<br>
+I want my hand in yours,<br>
+my heart with yours,<br>
+and my future with you.<br><br>
+
+With all my heart,<br>
+Your Tejas 💞✨
+
+</p>
+
+<h3 id="secret" style="margin-top:30px;"></h3>
+
+</div>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+
+function unlock(){
+
+let p=document.getElementById("pass").value;
+
+if(p==="silverring"){   // 🔐 CHANGE PASSWORD HERE
+
+document.getElementById("lock").style.display="none";
+document.getElementById("main").style.display="block";
+startHearts();
+
+}else{
+document.getElementById("wrong").innerText="Hint: Think about last year 💖😳"
+}
+
+}
+
+/* HEARTS */
+
+function startHearts(){
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+h.className="heart";
+h.innerText="💖";
+
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=2+Math.random()*3+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),5000);
+
+},250);
+
+}
+
+/* NO BUTTON */
+
+let noTexts=[
+
+"Wait wait 😭",
+"Please don’t click no",
+"Okay I’m sorry 😔",
+"One more chance pls 🥺",
+"I’ll behave now 😇",
+"I love you so much ❤️",
+"Chocolate on me 🍫",
+"Don’t break my heart 💔",
+"You’re too cute to say no 😍",
+"Okay I was dumb 😅",
+
+"Let me fix it 🙏",
+"I’ll listen properly now 👂",
+"I’ll be better 🤞",
+"You mean everything 💖",
+"Don’t stay angry 😢",
+"I miss you 😔",
+"Please forgive me 😭❤️",
+"I’ll pamper you 😘",
+"Unlimited hugs 🤗",
+"Movie date 🎬",
+
+"I’ll bring pani puri 🌮",
+"I’ll wake early ⏰",
+"I’ll reply fast 📱",
+"No more attitude 😇",
+"Only love 💞",
+"You’re my happiness 😊",
+"I can’t lose you 😣",
+"My world is you 🌍❤️",
+"I’m yours 💍",
+"Pretty please 😍",
+
+"Last try 😭",
+"My heart is crying 💔",
+"I’m serious 🥺",
+"Still clicking no? 😳",
+"I surrender 😭❤️",
+"Just say yes 😘",
+"Please baby 😔❤️",
+"I need you 🥹",
+"Forever us ♾️",
+"Yes looks good 😏❤️"
+
+];
+
+let count=0;
+let yesSize=20;
+
+document.getElementById("noBtn").onclick=function(){
+
+if(count<noTexts.length){
+this.innerText=noTexts[count];
+count++;
+}
+
+yesSize+=3;
+document.getElementById("yesBtn").style.fontSize=yesSize+"px";
+
+};
+
+/* YES */
+
+document.getElementById("yesBtn").onclick=function(){
+
+document.getElementById("question").style.display="none";
+document.getElementById("yesBtn").style.display="none";
+document.getElementById("noBtn").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("secret").innerText=
+"I forgive you 😘❤️ Now take me on a date soon 😏💞";
+
+};
+
+</script>
+
+</body>
+</html>
